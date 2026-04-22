@@ -1,10 +1,16 @@
-from django.db import models
+from django.db import  models
 
-# Пользователь
-class User (models.Model):
+class Role(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+
+    def __str__(self):
+        return self.name
+
+class User(models.Model):
     login = models.CharField(max_length=200, unique=True)
     password = models.CharField(max_length=200)
     first_name = models.CharField(max_length=200)
     last_name = models.CharField(max_length=200)
     age = models.PositiveIntegerField()
     balance = models.FloatField(default=0.0)
+    role = models.ForeignKey(Role, on_delete=models.CASCADE, null=True)

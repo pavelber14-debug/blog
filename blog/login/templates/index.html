@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Главная страница{% endblock title %}
+
+{% block content %}
+    <h1>Добро пожаловать, {{ user.login }}!</h1>
+    <p>Ваше имя: {{ user.first_name }}</p>
+   <p>Ваша роль: {{ user.role.name|default:"Роль не назначена" }}</p>
+{% endblock content %}

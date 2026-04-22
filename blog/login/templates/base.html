@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Document{% endblock %}</title>
+</head>
+<body>
+    <nav>
+       <a href="/">Главная</a> |
+        <a href="/login">Войти</a> |
+        <a href="/add_user">Регистрация</a> |
+        <a href="/users">Пользователи</a> |
+        
+        {% if not user %}
+            <a href="/login">Войти</a>
+        {% else %}
+            <a href="/logout">Выйти</a>
+        {% endif %}
+    </nav>
+    <hr>
+
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

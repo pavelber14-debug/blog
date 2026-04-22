@@ -1,14 +1,20 @@
 from django import forms
-from .models import User
+from .models import User, Role
 
 class UserForm(forms.ModelForm):
     class Meta:
         model = User
-        fields = ['login', 'password', 'first_name', 'last_name','age']
+        fields = ['login', 'password', 'first_name', 'last_name', 'age']
         labels = {
-           'login' : 'Логин',
-            'password' : 'Пароль',
-            'first_name' : 'Имя',
-            'last_name' : 'Фамилия',
-            'age' : 'Возраст',
-    }
+            'login': 'Логин',
+            'password': 'Пароль',
+            'first_name': 'Имя',
+            'last_name': 'Фамилия',
+            'age': 'Возраст',
+        }
+
+class RoleForm(forms.ModelForm):
+    class Meta:
+        model = Role
+        fields = ['name']
+        labels = {'name': 'Название роли'}        
